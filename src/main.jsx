@@ -176,8 +176,9 @@ function App() {
               if (e.pointerType === "touch") resetTilt(e);
             }}
           >
-            <div className="medallion">
-              <div className="orbit" aria-hidden="true" />
+            <div className="prism">
+              <div className="cube" aria-hidden="true" />
+              <div className="cube" aria-hidden="true" />
               <img
                 src={portrait}
                 draggable={false}
