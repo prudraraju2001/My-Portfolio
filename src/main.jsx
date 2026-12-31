@@ -16,6 +16,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
+import Terrain from "./Terrain";
 import Form from "./Form";
 import { jobs, skills, projects } from "./data";
 const links = [
@@ -128,32 +129,35 @@ function App() {
       </a>
       <Header />
       <main>
-        <section id="home" className="wrap">
-          <div>
-            <div className="label">
-              <i /> Gen AI Forward Deployed Engineer
+        <div className="landscape">
+          <Terrain />
+          <section id="home" className="wrap">
+            <div>
+              <div className="label">
+                <i /> Gen AI Forward Deployed Engineer
+              </div>
+              <h1>
+                Pratyusha
+                <br />
+                <em>Rudraraju</em>
+              </h1>
+              <p>
+                I build AI systems for the people who use them, from pharmacy
+                teams answering coverage questions to banks detecting fraud in
+                real time.
+              </p>
+              <div className="flex gap-3 flex-wrap">
+                <a className="pill primary" href="#projects">
+                  View projects <ArrowDown size={18} />
+                </a>
+                <a className="pill" href="#experience">
+                  Experience <ArrowUpRight size={18} />
+                </a>
+              </div>
             </div>
-            <h1>
-              Pratyusha
-              <br />
-              <em>Rudraraju</em>
-            </h1>
-            <p>
-              I build AI systems for the people who use them, from pharmacy
-              teams answering coverage questions to banks detecting fraud in
-              real time.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <a className="pill primary" href="#projects">
-                View projects <ArrowDown size={18} />
-              </a>
-              <a className="pill" href="#experience">
-                Experience <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-          <Form />
-        </section>
+            <Form />
+          </section>
+        </div>
         <div className="band">
           <div className="wrap flex items-center justify-between flex-wrap">
             <small>Worked at</small>

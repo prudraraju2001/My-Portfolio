@@ -131,9 +131,6 @@ p {
   margin: 28px 0 32px;
   padding-right: 15px;
 }
-figure {
-  background: radial-gradient(#cdd3e4 0.85px, transparent 1px) center/20px 20px;
-}
 canvas {
   width: 100%;
   display: block;
@@ -358,5 +355,33 @@ footer a:hover {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+.landscape {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 80% 54%, #dce6ff, transparent 56%),
+    linear-gradient(transparent 65%, #ecf2ff);
+}
+.landscape > canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(
+    ellipse 45% 56% at 24% 42%,
+    transparent 45%,
+    black 100%
+  );
+}
+figcaption {
+  border-radius: 40px;
+  box-shadow: 0 4px 24px #2346ad12;
+}
+@media (max-width: 760px) {
+  .landscape > canvas {
+    mask-image: linear-gradient(transparent 42%, black 66%);
   }
 }
