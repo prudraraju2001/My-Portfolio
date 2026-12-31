@@ -120,6 +120,22 @@ function Project({ item, index }) {
     </details>
   );
 }
+function tilt(event) {
+  const frame = event.currentTarget;
+  const bounds = frame.getBoundingClientRect();
+  frame.style.setProperty(
+    "--pitch",
+    (0.5 - (event.clientY - bounds.top) / bounds.height) * 20 + "deg",
+  );
+  frame.style.setProperty(
+    "--yaw",
+    ((event.clientX - bounds.left) / bounds.width - 0.5) * 24 + "deg",
+  );
+}
+function resetTilt(event) {
+  event.currentTarget.style.removeProperty("--pitch");
+  event.currentTarget.style.removeProperty("--yaw");
+}
 function App() {
   return (
     <>
@@ -152,13 +168,51 @@ function App() {
               </a>
             </div>
           </div>
-          <figure>
-            <img
-              src={portrait}
-              alt="Pratyusha Rudraraju"
-              width="1254"
-              height="1254"
-            />
+          <figure
+            onPointerMove={tilt}
+            onPointerLeave={resetTilt}
+            onPointerCancel={resetTilt}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") resetTilt(e);
+            }}
+          >
+            <div className="arch">
+              <svg viewBox="0 0 600 600" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silk" x2="1" y2=".2">
+                    <stop stopColor="#0b228e" />
+                    <stop offset=".17" stopColor="#2761ff" />
+                    <stop offset=".34" stopColor="#94daff" />
+                    <stop offset=".56" stopColor="#2257f4" />
+                    <stop offset=".77" stopColor="#0927b8" />
+                    <stop offset=".93" stopColor="#537fff" />
+                    <stop offset="1" stopColor="#1339bb" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#silk)"
+                  d="M42 452 C57 534 478 502 558 310 L558 387 C482 556 59 588 42 515Z"
+                />
+                <path
+                  fill="none"
+                  stroke="#bce9ff"
+                  strokeWidth="2"
+                  d="M42 452 C57 534 478 502 558 310"
+                />
+                <path
+                  fill="none"
+                  stroke="#235be6"
+                  d="M28 531 C55 609 497 563 574 395"
+                />
+              </svg>
+              <img
+                src={portrait}
+                draggable={false}
+                alt="Pratyusha Rudraraju"
+                width="1254"
+                height="1254"
+              />
+            </div>
           </figure>
         </section>
         <div className="band">
