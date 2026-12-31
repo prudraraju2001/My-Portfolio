@@ -1,13 +1,13 @@
 @import "tailwindcss";
 :root {
-  --blue: #2049df;
-  --line: #d8dce6;
+  --blue: #ffc17c;
+  --line: #253453;
   --serif: "Instrument Serif", serif;
   font:
     16px "Manrope Variable",
     sans-serif;
-  color: #111931;
-  background: #fafaf7;
+  color: #f2f6ff;
+  background: #100909;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
@@ -18,7 +18,7 @@
 header {
   position: sticky;
   top: 0;
-  background: #fafaf7f5;
+  background: #100909f5;
   border-bottom: 1px solid var(--line);
   z-index: 5;
 }
@@ -73,11 +73,11 @@ header .pill {
 .pill:hover,
 button:hover {
   background: var(--blue);
-  color: white;
+  color: #06102b;
   border-color: var(--blue);
 }
 .primary:hover {
-  background: #122e9e;
+  background: #bcecff;
 }
 #home {
   display: grid;
@@ -99,7 +99,7 @@ small {
     monospace;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #485471;
+  color: #a5bcdf;
 }
 .label {
   display: flex;
@@ -121,7 +121,7 @@ h2 {
 }
 p {
   font-size: 17px;
-  color: #465069;
+  color: #c4cfea;
   line-height: 1.7;
   margin-top: 12px;
 }
@@ -129,9 +129,6 @@ p {
   max-width: 480px;
   margin: 28px 0 32px;
   padding-right: 15px;
-}
-figure {
-  background: radial-gradient(#cdd3e4 0.85px, transparent 1px) center/20px 20px;
 }
 figure img {
   width: 82%;
@@ -146,12 +143,12 @@ button {
   border-top: 1px solid var(--line);
 }
 .band {
-  background: #f1f3fa;
+  background: #20130f;
 }
 .band .wrap {
   gap: 22px;
   padding: 36px 0;
-  color: #36415c;
+  color: #c7dbff;
 }
 .band b {
   font-size: clamp(18px, 1.8vw, 27px);
@@ -186,7 +183,7 @@ h3 {
 }
 .tag {
   padding: 7px 14px;
-  background: #edf0fa;
+  background: #39231c;
   border-radius: 20px;
   font-size: 14px;
 }
@@ -219,7 +216,7 @@ details {
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: white;
+  background: #201410;
   transition: 0.25s;
 }
 details:hover,
@@ -269,7 +266,7 @@ footer a:hover {
     top: 100%;
     left: 0;
     width: 100%;
-    background: #fafaf7;
+    background: #100909;
     padding: 26px 7%;
     border-block: 1px solid var(--line);
   }
@@ -348,5 +345,72 @@ footer a:hover {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+.sky {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 54%, #6e2c13, transparent 50%),
+    linear-gradient(150deg, #120808, #301506);
+}
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.sky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 52% at 23% 52%,
+    #120808ed 40%,
+    transparent
+  );
+  z-index: -1;
+}
+.sky > button {
+  position: absolute;
+  bottom: 12px;
+  right: 2%;
+  background: #081431ce;
+  color: white;
+  border-color: #ffffff60;
+  padding: 12px;
+}
+.sky > button:hover {
+  background: #284591;
+}
+figure {
+  position: relative;
+  isolation: isolate;
+}
+figure img {
+  width: 74%;
+  margin: 11% auto;
+  box-shadow:
+    0 0 0 4px #091439,
+    0 0 0 6px #ffe194,
+    0 0 30px #ff832e,
+    0 0 100px #ff653a99;
+}
+em {
+  background: linear-gradient(115deg, #ffe3af, #ffad55, #ff8453);
+  background-clip: text;
+  color: transparent;
+}
+#education svg {
+  color: #ffc17c;
+}
+@media (max-width: 760px) {
+  .sky:before {
+    background: linear-gradient(#10090999 48%, transparent 72%);
+  }
+  #home {
+    padding-bottom: 70px;
   }
 }
