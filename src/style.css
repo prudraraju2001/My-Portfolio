@@ -165,14 +165,6 @@ figure:after {
   bottom: 0;
   right: 0;
 }
-figure img {
-  width: 100%;
-  transform: translateY(0);
-  transition: transform 1.2s;
-}
-figure:hover img {
-  transform: translateY(-9px);
-}
 .metrics b {
   text-transform: none;
   color: var(--accent);
@@ -395,13 +387,29 @@ footer button,
   :root {
     scroll-behavior: auto;
   }
-  figure:hover img {
-    transform: translateY(0);
-  }
   * {
     transition: none !important;
   }
 }
 h1 span {
   color: var(--accent);
+}
+figure canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+}
+figure button {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  background: white;
+  color: var(--accent);
+  border: 1px solid #bdd2ff;
+  border-radius: 50%;
+  padding: 13px;
+}
+figure button:hover {
+  background: #edf5ff;
 }

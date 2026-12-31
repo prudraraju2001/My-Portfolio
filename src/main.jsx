@@ -1,3 +1,4 @@
+import Sphere from "./Sphere";
 import "@fontsource/barlow-condensed/latin-600.css";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
@@ -201,14 +202,7 @@ function App() {
                 </a>
               </div>
             </div>
-            <figure aria-hidden="true">
-              <img
-                src={import.meta.env.BASE_URL + "stack.svg"}
-                alt=""
-                width="1400"
-                height="1400"
-              />
-            </figure>
+            <Sphere />
           </div>
         </section>
         <div className="metrics">
