@@ -140,83 +140,61 @@ figure {
   place-items: center;
   background: radial-gradient(#cdd3e4 0.85px, transparent 1px) center/20px 20px;
 }
-.prism {
+.arch {
   position: relative;
-  width: 73%;
+  width: 95%;
   aspect-ratio: 1;
   transform-style: preserve-3d;
-  transform: rotateX(var(--pitch, 5deg)) rotateY(var(--yaw, -10deg));
-  transition: transform 0.5s ease-out;
+  transform: rotateX(var(--pitch, 2deg)) rotateY(var(--yaw, -5deg));
+  transition: transform 0.45s ease-out;
   pointer-events: none;
-  border-radius: 9%;
-  background: linear-gradient(135deg, #b9e5ff, #3765ff 45%, #1026c7);
-  box-shadow: 0 30px 50px -22px #143cb89c;
 }
-.prism:before,
-.prism:after {
+.arch img,
+.arch:before {
+  position: absolute;
+  width: 70%;
+  height: 85%;
+  top: 6%;
+  left: 15%;
+  object-fit: cover;
+  border-radius: 50% 50% 12% 12% / 41% 41% 10% 10%;
+  border: 5px solid white;
+  box-shadow: 0 18px 30px #0f327c26;
+}
+.arch:before {
+  content: "";
+  transform: translate3d(5%, -3%, -38px);
+  background: linear-gradient(140deg, #97d4ff, #1f48ea);
+  border: 0;
+}
+.arch:after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  transform: translateZ(-12px);
+  background: linear-gradient(90deg, #041978, #529aff, #10239d);
+  clip-path: polygon(
+    7% 75.33%,
+    17% 66%,
+    17% 79%,
+    7% 86%,
+    7% 75.33%,
+    93% 51.67%,
+    84% 46%,
+    84% 60%,
+    93% 64.5%,
+    93% 51.67%
+  );
 }
-.prism:before {
-  background: linear-gradient(145deg, #438dff, #0a27ce 70%, #489bff);
-  transform: translateZ(-65px) rotate(-13deg) translate(-5%, 1%);
-  box-shadow: 0 17px 35px #153ca52e;
-}
-.prism:after {
-  transform: translateZ(-32px) rotate(10deg) translate(4%, 0);
-  background: linear-gradient(145deg, #ffffffbb, #76b2ffbf 48%, #a6ddffac);
-  border: 2px solid #e7f8ff;
-  box-shadow:
-    0 0 0 1px #426af84d,
-    inset 0 0 18px #fff9;
-}
-.prism img {
+.arch svg {
   position: absolute;
   width: 100%;
-  border-radius: inherit;
-  border: 6px solid white;
-  transform: translateZ(14px);
-  box-shadow: 0 10px 25px #122b742e;
-}
-.cube {
-  position: absolute;
-  width: 12%;
-  aspect-ratio: 1;
-  left: -8%;
-  bottom: 5%;
-  background: linear-gradient(145deg, #edfaff, #52a7ff 50%, #2961ff);
-  transform: translateZ(84px) rotate(-12deg) skewY(24deg);
-  box-shadow: 0 22px 25px #00258638;
-}
-.cube:before,
-.cube:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.cube:before {
-  transform-origin: bottom;
-  transform: translateY(-100%) skewX(-48deg) scaleY(0.53);
-  background: linear-gradient(120deg, #bdeaff, #edfaff);
-}
-.cube:after {
-  transform-origin: left;
-  transform: skewY(-42deg) scaleX(0.59);
-  left: 99%;
-  width: 100%;
-  background: linear-gradient(150deg, #427eff, #052ab7);
-}
-.cube:nth-child(2) {
-  width: 7%;
-  bottom: 91%;
-  left: 96%;
-  transform: translateZ(60px) rotate(5deg) skewY(24deg);
+  transform: translateZ(5px);
+  filter: drop-shadow(0 12px 8px #061c6c30);
 }
 @media (prefers-reduced-motion: reduce) {
-  .prism {
-    transform: rotateX(5deg) rotateY(-10deg);
+  .arch {
+    transform: rotateX(2deg) rotateY(-5deg);
   }
 }
 button {
