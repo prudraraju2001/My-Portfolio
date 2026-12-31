@@ -120,6 +120,22 @@ function Project({ item, index }) {
     </details>
   );
 }
+function tilt(event) {
+  const frame = event.currentTarget;
+  const bounds = frame.getBoundingClientRect();
+  frame.style.setProperty(
+    "--pitch",
+    (0.5 - (event.clientY - bounds.top) / bounds.height) * 20 + "deg",
+  );
+  frame.style.setProperty(
+    "--yaw",
+    ((event.clientX - bounds.left) / bounds.width - 0.5) * 24 + "deg",
+  );
+}
+function resetTilt(event) {
+  event.currentTarget.style.removeProperty("--pitch");
+  event.currentTarget.style.removeProperty("--yaw");
+}
 function App() {
   return (
     <>
@@ -152,13 +168,24 @@ function App() {
               </a>
             </div>
           </div>
-          <figure>
-            <img
-              src={portrait}
-              alt="Pratyusha Rudraraju"
-              width="1254"
-              height="1254"
-            />
+          <figure
+            onPointerMove={tilt}
+            onPointerLeave={resetTilt}
+            onPointerCancel={resetTilt}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") resetTilt(e);
+            }}
+          >
+            <div className="medallion">
+              <div className="orbit" aria-hidden="true" />
+              <img
+                src={portrait}
+                draggable={false}
+                alt="Pratyusha Rudraraju"
+                width="1254"
+                height="1254"
+              />
+            </div>
           </figure>
         </section>
         <div className="band">

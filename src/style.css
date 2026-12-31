@@ -130,13 +130,96 @@ p {
   margin: 28px 0 32px;
   padding-right: 15px;
 }
+main {
+  overflow-x: clip;
+}
 figure {
+  perspective: 1100px;
+  aspect-ratio: 1/0.96;
+  display: grid;
+  place-items: center;
   background: radial-gradient(#cdd3e4 0.85px, transparent 1px) center/20px 20px;
 }
-figure img {
-  width: 82%;
-  margin: 7% auto;
+.medallion {
+  position: relative;
+  width: 80%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch, -4deg)) rotateY(var(--yaw, -9deg));
+  transition: transform 0.48s ease-out;
+  pointer-events: none;
   border-radius: 50%;
+  background: conic-gradient(
+    from 35deg,
+    #153abd,
+    #7babff,
+    #0626b1,
+    #114cee,
+    #8ebfff,
+    #193bdd
+  );
+  box-shadow: 0 24px 38px -12px #173da44d;
+}
+.medallion:before,
+.medallion:after,
+.orbit,
+.orbit:before,
+.orbit:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.medallion:before {
+  inset: -9%;
+  border: 1px solid #87abf9;
+  transform: translateZ(-54px);
+  box-shadow: 0 0 0 8px #deeaff66;
+}
+.medallion:after {
+  inset: 0;
+  background: linear-gradient(130deg, #fff, #ccddff 54%, #fff);
+  transform: translateZ(9px);
+  box-shadow:
+    0 0 0 1px #fff,
+    inset 0 0 6px #fff;
+}
+.medallion img {
+  position: absolute;
+  inset: 2%;
+  width: 96%;
+  border-radius: 50%;
+  transform: translateZ(12px);
+}
+.orbit {
+  inset: -9%;
+  border: 1px solid #5577ee99;
+  transform: translateZ(48px) rotateZ(-36deg);
+}
+.orbit:before,
+.orbit:after {
+  width: 8%;
+  aspect-ratio: 1;
+  top: 46%;
+  left: -4%;
+  background: radial-gradient(
+    circle at 32% 24%,
+    white,
+    #75b6ff 13%,
+    #204ee8 49%,
+    #081f89 78%,
+    #7998fa
+  );
+  box-shadow: 0 9px 15px #132f9b33;
+}
+.orbit:after {
+  left: 97%;
+  width: 6%;
+  top: 47%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .medallion {
+    transform: rotateX(-4deg) rotateY(-9deg);
+  }
 }
 button {
   padding: 9px;
