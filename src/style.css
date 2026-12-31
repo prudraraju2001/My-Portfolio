@@ -93,8 +93,7 @@ button:hover {
   }
 }
 .label,
-small,
-figcaption {
+small {
   font:
     600 12px/1.5 ui-monospace,
     monospace;
@@ -134,19 +133,10 @@ p {
 figure {
   background: radial-gradient(#cdd3e4 0.85px, transparent 1px) center/20px 20px;
 }
-canvas {
-  width: 100%;
-  display: block;
-}
-figcaption {
-  margin: 20px auto 0;
-  background: #fafaf7;
-  width: fit-content;
-  font-size: 11px;
-}
-figcaption span {
-  text-align: center;
-  min-width: 180px;
+figure img {
+  width: 82%;
+  margin: 7% auto;
+  border-radius: 50%;
 }
 button {
   padding: 9px;
