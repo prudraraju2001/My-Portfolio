@@ -1,3 +1,4 @@
+import RoleDisplay from "./RoleDisplay";
 import Night from "./Night";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
@@ -133,9 +134,7 @@ function App() {
           <Night />
           <section id="home" className="wrap">
             <div>
-              <div className="label">
-                <i /> Gen AI Forward Deployed Engineer
-              </div>
+              <RoleDisplay />
               <h1>
                 Pratyusha
                 <br />

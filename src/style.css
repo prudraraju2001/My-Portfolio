@@ -429,3 +429,59 @@ em {
     padding-bottom: 70px;
   }
 }
+.roles {
+  gap: 4px;
+  letter-spacing: 0.055em;
+  font-size: clamp(12px, 1.08vw, 16px);
+}
+.roles button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+  color: #bae4ff;
+  border-color: #8abfff59;
+}
+.role-window {
+  perspective: 600px;
+  display: grid;
+  align-items: center;
+  width: min(36ch, calc(100% - 80px));
+  margin-right: 6px;
+  color: #a8e5ff;
+}
+.role-window span {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  transform-origin: center center -0.85em;
+}
+@media (max-width: 950px) {
+  .role-window {
+    min-height: 3em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaving {
+    animation: roll-out 0.62s ease-in-out forwards;
+  }
+  .arriving {
+    animation: roll-in 0.62s ease-in-out both;
+  }
+  @keyframes roll-out {
+    to {
+      transform: rotateX(90deg);
+      opacity: 0;
+    }
+  }
+  @keyframes roll-in {
+    from {
+      transform: rotateX(-90deg);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaving {
+    display: none;
+  }
+}
