@@ -5,53 +5,34 @@ const { sin, cos, PI } = Math;
 
 function render(ctx, w, h, t) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#c3ebff";
-  for (let i = 1; i < 680; i++) {
-    const z = 1 + (i % 7);
-    const x = ((i * 0.618034 + (0.013 * sin(t)) / z) % 1) * w;
-    const y = ((i * i * 0.41421) % 1) * h + (8 * cos(t + i)) / z;
-    ctx.globalAlpha = 0.5 + 0.4 * sin(t + i);
-    const r = 2.1 / z;
-    ctx.fillRect(x, y, r, r);
-    if (i % 47 === 0) {
-      ctx.fillRect(x - 4, y, 9, 0.7);
-      ctx.fillRect(x, y - 4, 0.7, 9);
-    }
+  const points = [];
+  for (let i = 0; i < 145; i++) {
+    const angle = i * 2.39996 + t;
+    const depth = 2 + sin(angle) * 0.85;
+    const x = w * 0.56 + ((((i * 0.61803) % 1) - 0.5) * w * 2.6) / depth;
+    const y = h * 0.5 + ((((i * i * 0.41421) % 1) - 0.5) * h * 2.6) / depth;
+    points.push({ x: x + 50 * cos(angle), y, z: depth });
   }
-  const gradient = ctx.createLinearGradient(0, 0, w, 0);
-  gradient.addColorStop(0, "#497bff");
-  gradient.addColorStop(0.5, "#65eaff");
-  gradient.addColorStop(1, "#ac70ff");
-  ctx.strokeStyle = ctx.fillStyle = gradient;
-  const height = Math.min(h, w * 0.75, 800);
-  // Project successive rows of a rolling surface toward a vanishing point.
-  for (let row = 0; row < 75; row++) {
-    const depth = 1 + (74 - row) * 0.045,
-      scale = 1 / depth;
-    const spacing = 21 * scale;
-    const start = w * 0.55 + 30 * sin(t) * scale;
-    const dots = new Path2D();
-    ctx.beginPath();
-    for (
-      let i = Math.floor(-start / spacing);
-      i <= Math.ceil((w - start) / spacing);
-      i++
-    ) {
-      const x = start + i * spacing;
-      const wave =
-        sin(i * 0.115 + depth * 2.6 + t) + 0.54 * cos(i * 0.21 - depth * 3 - t);
-      const y =
-        h -
-        height * 0.47 +
-        height * scale * (0.54 + 0.142 * wave) -
-        height * 0.21 * ((2 * x) / w - 1) ** 4;
-      ctx.lineTo(x, y);
-      dots.rect(x - 1, y - 1, 2.8 * scale, 2.8 * scale);
+  const reach = Math.min(180, Math.sqrt(w * h) / 6);
+  for (const [i, p] of points.entries()) {
+    for (let j = 0; j < i; j++) {
+      const q = points[j];
+      const d = Math.hypot(q.x - p.x, q.y - p.y, 65 * (q.z - p.z));
+      if (d > reach) continue;
+      ctx.strokeStyle = "rgba(60,255,203," + 0.58 * (1 - d / reach) + ")";
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(q.x, q.y);
+      ctx.stroke();
     }
-    ctx.globalAlpha = 0.12 + 0.32 * scale;
-    ctx.stroke();
-    ctx.globalAlpha = 0.95;
-    ctx.fill(dots);
+    const r = (5 + 2 * cos(i + t * 3)) / p.z;
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 5);
+    glow.addColorStop(0, "#fff");
+    glow.addColorStop(0.12, "#67ffdb");
+    glow.addColorStop(0.24, "#00ecaa60");
+    glow.addColorStop(1, "#00efa000");
+    ctx.fillStyle = glow;
+    ctx.fillRect(p.x - r * 5, p.y - r * 5, r * 10, r * 10);
   }
 }
 export default function Night() {
