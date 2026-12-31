@@ -5,54 +5,44 @@ const { sin, cos, PI } = Math;
 
 function render(ctx, w, h, t) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#c3ebff";
-  for (let i = 1; i < 680; i++) {
-    const z = 1 + (i % 7);
-    const x = ((i * 0.618034 + (0.013 * sin(t)) / z) % 1) * w;
-    const y = ((i * i * 0.41421) % 1) * h + (8 * cos(t + i)) / z;
-    ctx.globalAlpha = 0.5 + 0.4 * sin(t + i);
-    const r = 2.1 / z;
-    ctx.fillRect(x, y, r, r);
-    if (i % 47 === 0) {
-      ctx.fillRect(x - 4, y, 9, 0.7);
-      ctx.fillRect(x, y - 4, 0.7, 9);
-    }
+  ctx.save();
+  ctx.translate(w * (w < 760 ? 0.5 : 0.72), h * (w < 760 ? 0.74 : 0.5));
+  ctx.rotate(-0.42);
+  ctx.globalCompositeOperation = "lighter";
+  const size = Math.min(w, h);
+  for (let i = 1; i <= 6300; i++) {
+    const r = size * (0.29 + ((i * 0.618034) % 1) ** 2 * 1.22);
+    const a = i * 2.39996 + t;
+    const z = sin(a) * r;
+    const scale = 1 / (1 + z / (3 * size));
+    const x = r * cos(a) * scale;
+    const y =
+      (z * 0.45 +
+        size *
+          (0.065 * sin(3 * a + r * 0.019 - t) +
+            0.09 * sin(i * 32) * cos(i * 0.13))) *
+      scale;
+    const s = (i % 83 === 0 ? 3 : 1.35) * scale;
+    ctx.globalAlpha = 0.58 + 0.39 * sin(i + t * 2);
+    ctx.fillStyle = i % 4 ? "#ff843a" : "#fff4ac";
+    ctx.fillRect(x, y, s, s);
   }
-  const gradient = ctx.createLinearGradient(0, 0, w, 0);
-  gradient.addColorStop(0, "#497bff");
-  gradient.addColorStop(0.5, "#65eaff");
-  gradient.addColorStop(1, "#ac70ff");
-  ctx.strokeStyle = ctx.fillStyle = gradient;
-  const height = Math.min(h, w * 0.75, 800);
-  // Project successive rows of a rolling surface toward a vanishing point.
-  for (let row = 0; row < 75; row++) {
-    const depth = 1 + (74 - row) * 0.045,
-      scale = 1 / depth;
-    const spacing = 21 * scale;
-    const start = w * 0.55 + 30 * sin(t) * scale;
-    const dots = new Path2D();
+  for (let i = 0; i < 32; i++) {
+    ctx.strokeStyle = "#ffac54";
+    ctx.globalAlpha = 0.09;
     ctx.beginPath();
-    for (
-      let i = Math.floor(-start / spacing);
-      i <= Math.ceil((w - start) / spacing);
-      i++
-    ) {
-      const x = start + i * spacing;
-      const wave =
-        sin(i * 0.115 + depth * 2.6 + t) + 0.54 * cos(i * 0.21 - depth * 3 - t);
-      const y =
-        h -
-        height * 0.47 +
-        height * scale * (0.54 + 0.142 * wave) -
-        height * 0.21 * ((2 * x) / w - 1) ** 4;
-      ctx.lineTo(x, y);
-      dots.rect(x - 1, y - 1, 2.8 * scale, 2.8 * scale);
-    }
-    ctx.globalAlpha = 0.12 + 0.32 * scale;
+    ctx.ellipse(
+      0,
+      0,
+      size * (0.48 + 0.011 * i),
+      size * (0.24 + 0.006 * i),
+      0.09 * cos(t + i * 0.1),
+      0,
+      2 * PI,
+    );
     ctx.stroke();
-    ctx.globalAlpha = 0.95;
-    ctx.fill(dots);
   }
+  ctx.restore();
 }
 export default function Night() {
   const ref = useRef(null);
