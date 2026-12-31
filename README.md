@@ -22,7 +22,7 @@ npm run preview
 
 Open http://localhost:4173/My-Portfolio/ on the same machine. For Cloud, forward port 4173 via SSH and use the forwarded address with /My-Portfolio/ appended. Tests inspect the compiled files, so rebuild after changes.
 
-Update work history, skills and projects in src/data.js. The first three jobs correspond to the three project cards in order. Page content and contact links live in src/main.jsx. The interactive wireframes are drawn in src/Form.jsx. Keep private documents outside the repository.
+Update work history, skills and projects in src/data.js. The first three jobs correspond to the three project cards in order. Page content and contact links live in src/main.jsx. The alpine scene is drawn in src/Landscape.jsx. Keep private documents outside the repository.
 
 ## Publish after review
 
