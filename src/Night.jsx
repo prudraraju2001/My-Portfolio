@@ -18,41 +18,49 @@ function render(ctx, w, h, t) {
       ctx.fillRect(x, y - 4, 0.7, 9);
     }
   }
-  const gradient = ctx.createLinearGradient(0, 0, w, 0);
-  gradient.addColorStop(0, "#497bff");
-  gradient.addColorStop(0.5, "#65eaff");
-  gradient.addColorStop(1, "#ac70ff");
-  ctx.strokeStyle = ctx.fillStyle = gradient;
-  const height = Math.min(h, w * 0.75, 800);
-  // Project successive rows of a rolling surface toward a vanishing point.
-  for (let row = 0; row < 75; row++) {
-    const depth = 1 + (74 - row) * 0.045,
-      scale = 1 / depth;
-    const spacing = 21 * scale;
-    const start = w * 0.55 + 30 * sin(t) * scale;
-    const dots = new Path2D();
-    ctx.beginPath();
-    for (
-      let i = Math.floor(-start / spacing);
-      i <= Math.ceil((w - start) / spacing);
-      i++
-    ) {
-      const x = start + i * spacing;
-      const wave =
-        sin(i * 0.115 + depth * 2.6 + t) + 0.54 * cos(i * 0.21 - depth * 3 - t);
+  // Sweep translucent vertical rays along two folding curtains of light.
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const mobile = w < 760;
+  const height = Math.min(h, w * 1.1);
+  for (let layer = 0; layer < 2; layer++) {
+    const glow = ctx.createLinearGradient(0, -height * 0.65, 0, height * 0.1);
+    const color = layer ? "#8844ff" : "#18aaff";
+    glow.addColorStop(0, color + "00");
+    glow.addColorStop(0.6, color + "30");
+    glow.addColorStop(0.82, color + "91");
+    glow.addColorStop(0.86, layer ? "#c69aff" : "#61eeff");
+    glow.addColorStop(0.89, color + "51");
+    glow.addColorStop(1, color + "00");
+    ctx.fillStyle = glow;
+    const count = Math.min(360, Math.ceil(w));
+    for (let i = 0; i < count; i++) {
+      const u = i / count;
+      const phase = u * 12 + t + layer * 3;
+      const fold = 0.042 * sin(phase) + 0.016 * sin(phase * 2 - t);
+      const x = w * (u * 1.4 - 0.2 + fold);
       const y =
-        h -
-        height * 0.47 +
-        height * scale * (0.54 + 0.142 * wave) -
-        height * 0.21 * ((2 * x) / w - 1) ** 4;
-      ctx.lineTo(x, y);
-      dots.rect(x - 1, y - 1, 2.8 * scale, 2.8 * scale);
+        h * (mobile ? 0.82 : 0.83) -
+        height *
+          (0.68 * u +
+            0.11 * sin(phase * 0.5 + t * 0.5) +
+            fold +
+            0.13 * layer -
+            0.17);
+      const beam =
+        0.64 +
+        0.15 * sin(i * 0.81 + t) +
+        0.11 * cos(i * 0.19 - t) +
+        0.09 * sin(i * 2.3);
+      ctx.globalAlpha = beam * (mobile ? 0.46 : 0.62);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.transform(1, 0, 0.32 - u * 0.46, 1 + 0.15 * cos(phase), 0, 0);
+      ctx.fillRect(0, -height * 0.65, (2.2 * w) / count, height * 0.75);
+      ctx.restore();
     }
-    ctx.globalAlpha = 0.12 + 0.32 * scale;
-    ctx.stroke();
-    ctx.globalAlpha = 0.95;
-    ctx.fill(dots);
   }
+  ctx.restore();
 }
 export default function Night() {
   const ref = useRef(null);
@@ -81,7 +89,7 @@ export default function Night() {
       draw();
     }
     const resize = new ResizeObserver(() => {
-      const ratio = Math.min(devicePixelRatio, 1.5);
+      const ratio = Math.min(1, 960 / canvas.clientWidth);
       canvas.width = canvas.clientWidth * ratio;
       canvas.height = canvas.clientHeight * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
