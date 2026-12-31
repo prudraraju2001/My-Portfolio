@@ -10,6 +10,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.3",
     "@fontsource-variable/manrope": "^6.0.0",
     "lucide-react": "^1.98.0",
     "react": "^19.3.1",

@@ -1,3 +1,4 @@
+import "@fontsource-variable/fraunces/index.css";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -17,7 +18,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
-import Orbit from "./Orbit";
+import Landscape from "./Landscape";
 import { jobs, skills, projects } from "./data";
 const links = [
   "Home",
@@ -183,14 +184,9 @@ function App() {
         <section id="home">
           <div className="wrap hero">
             <div className="intro">
-              <small>
-                <i />
-                Gen AI Forward Deployed Engineer
-              </small>
+              <small>Gen AI Forward Deployed Engineer</small>
               <h1>
-                Pratyusha
-                <br />
-                <span>Rudraraju</span>
+                Pratyusha <span>Rudraraju</span>
               </h1>
               <p>
                 I work alongside frontline teams to build AI that helps people
@@ -206,7 +202,7 @@ function App() {
                 </a>
               </div>
             </div>
-            <Orbit />
+            <Landscape />
           </div>
         </section>
         <div className="metrics">
