@@ -1,3 +1,4 @@
+import "@fontsource/barlow-condensed/latin-600.css";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -7,36 +8,37 @@ import {
   Menu,
   X,
   Plus,
-  HeartPulse,
-  Wind,
-  ShieldCheck,
+  BrainCircuit,
+  CodeXml,
+  Cloud,
+  Layers,
+  Copy,
+  Check,
   GraduationCap,
 } from "lucide-react";
 import "@fontsource-variable/manrope/index.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
-import Form from "./Form";
 import { jobs, skills, projects } from "./data";
 const links = [
   "Home",
   "About",
-  "Skills",
-  "Experience",
   "Projects",
+  "Experience",
+  "Skills",
   "Education",
+  "Contact",
 ];
 const email = "pratyusharudrarajur@gmail.com";
 function Header() {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [open, toggle] = useState(false);
+  const [current, set] = useState("home");
   useEffect(() => {
     const sections = document.querySelectorAll("section,footer");
     function update() {
-      const current = Array.from(sections)
-        .filter((el) => el.getBoundingClientRect().top <= 150)
+      const last = Array.from(sections)
+        .filter((el) => el.getBoundingClientRect().top < 170)
         .pop();
-      setActive(current?.id || "home");
+      set(last?.id || "home");
     }
     update();
     window.addEventListener("scroll", update);
@@ -45,41 +47,42 @@ function Header() {
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (e.key === "Escape") toggle(false);
       }}
     >
       <div className="wrap flex items-center justify-between">
         <a
-          className="logo"
           href="#home"
+          className="brand"
           aria-label="Pratyusha Rudraraju home"
-          onClick={() => setOpen(false)}
+          onClick={() => toggle(false)}
         >
-          PR<span>.</span>
+          <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
+          PR
         </a>
-        <nav id="navigation" className={open ? "open" : ""}>
-          {links.map((name) => (
+        <nav id="links" className={open ? "open" : ""}>
+          {links.slice(0, -1).map((label) => (
             <a
-              key={name}
-              onClick={() => setOpen(false)}
+              key={label}
+              href={"#" + label.toLowerCase()}
               aria-current={
-                active === name.toLowerCase() ? "location" : undefined
+                current === label.toLowerCase() ? "location" : undefined
               }
-              href={"#" + name.toLowerCase()}
+              onClick={() => toggle(false)}
             >
-              {name}
+              {label}
             </a>
           ))}
         </nav>
-        <a href="#contact" className="pill" onClick={() => setOpen(false)}>
-          Get in touch <ArrowUpRight size={17} />
+        <a href="#contact" className="pill" onClick={() => toggle(false)}>
+          Contact <ArrowUpRight size={16} />
         </a>
         <button
           className="menu"
-          aria-label="Navigation menu"
-          aria-controls="navigation"
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="links"
+          aria-label="Navigation menu"
+          onClick={() => toggle(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
@@ -87,161 +90,203 @@ function Header() {
     </header>
   );
 }
-function Section({ title, children }) {
+function Chapter({ index, title, children }) {
   return (
-    <section className="block-section" id={title.split(" ")[0].toLowerCase()}>
-      <div className="wrap">
-        <h2>
-          {title}
-          <span>.</span>
-        </h2>
-        {children}
-      </div>
+    <section id={links[index].toLowerCase()} className="wrap chapter">
+      <small>
+        0{index} / {links[index]}
+      </small>
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }
-function Project({ item, index }) {
-  const Icon = [HeartPulse, Wind, ShieldCheck][index];
-  const [name, tech, problem, work, result] = item;
+function Projects() {
+  const [active, set] = useState(0);
+  const [title, tech, problem, work, result] = projects[active];
   return (
-    <details>
-      <summary>
-        <Icon size={34} />
-        <small>{jobs[index][0]}</small>
-        <h3>{name}</h3>
-        <p>{problem}</p>
-        <strong>{tech}</strong>
-        <b className="flex justify-between">
-          Case study <Plus size={20} />
-        </b>
-      </summary>
-      <p>{work}</p>
-      <p>{result}</p>
-    </details>
+    <Chapter index={2} title="Selected work">
+      <div className="showcase">
+        <div>
+          {projects.map(([name], i) => (
+            <button
+              key={name}
+              aria-pressed={i === active}
+              onClick={() => set(i)}
+            >
+              <small>{jobs[i][0]}</small>
+              {name}
+              <ArrowUpRight size={21} />
+            </button>
+          ))}
+        </div>
+        <article aria-live="polite">
+          <h3>{title}</h3>
+          <p>
+            {problem} {work}
+          </p>
+          <h4>Outcome</h4>
+          <p>{result}</p>
+          <div className="tags">
+            {tech.split(" · ").map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        </article>
+      </div>
+    </Chapter>
+  );
+}
+function Contact() {
+  const [copied, set] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      set(true);
+      setTimeout(() => set(false), 2000);
+    } catch {
+      window.location.href = "mailto:" + email;
+    }
+  }
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <small>06 / Contact</small>
+        <h2>Let’s talk.</h2>
+        <div className="flex gap-3 items-center">
+          <a href={"mailto:" + email}>{email}</a>
+          <button onClick={copy} aria-label={copied ? "Copied" : "Copy email"}>
+            {copied ? <Check size={18} /> : <Copy size={18} />}
+          </button>
+        </div>
+        <div className="flex gap-6 mt-14">
+          <a href="https://www.linkedin.com/in/pratyusha-rudraraju/">
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/prudraraju2001">GitHub ↗</a>
+          <a className="ml-auto" href="#home" aria-label="Back to top">
+            <ArrowUp />
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }
 function App() {
   return (
     <>
-      <a href="#home" className="sr-only focus:not-sr-only">
+      <a className="sr-only focus:not-sr-only" href="#home">
         Skip to content
       </a>
       <Header />
       <main>
-        <section id="home" className="wrap">
-          <div>
-            <div className="label">
-              <i /> Gen AI Forward Deployed Engineer
+        <section id="home">
+          <div className="wrap hero">
+            <div className="intro">
+              <small>Gen AI Forward Deployed Engineer</small>
+              <h1>
+                Pratyusha <span>Rudraraju</span>
+              </h1>
+              <p>
+                I work alongside frontline teams to build AI that helps people
+                check pharmacy coverage, research permits and catch fraud in
+                real time.
+              </p>
+              <div className="flex flex-wrap items-center gap-7 mt-9">
+                <a href="#projects" className="pill solid">
+                  View projects <ArrowDown size={17} />
+                </a>
+                <a className="textlink" href="#about">
+                  About me <ArrowUpRight size={17} />
+                </a>
+              </div>
             </div>
-            <h1>
-              Pratyusha
-              <br />
-              <em>Rudraraju</em>
-            </h1>
-            <p>
-              I build AI systems for the people who use them, from pharmacy
-              teams answering coverage questions to banks detecting fraud in
-              real time.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <a className="pill primary" href="#projects">
-                View projects <ArrowDown size={18} />
-              </a>
-              <a className="pill" href="#experience">
-                Experience <ArrowUpRight size={18} />
-              </a>
-            </div>
+            <figure aria-hidden="true">
+              <img
+                src={import.meta.env.BASE_URL + "chrome.webp"}
+                alt=""
+                width="1400"
+                height="1400"
+              />
+            </figure>
           </div>
-          <Form />
         </section>
-        <div className="band">
-          <div className="wrap flex items-center justify-between flex-wrap">
-            <small>Worked at</small>
-            {jobs.map(([name]) => (
-              <b key={name}>{name}</b>
+        <div className="metrics">
+          <div className="wrap">
+            {[
+              ["10+", "Years of experience"],
+              ["0.71 → 0.91", "Answer faithfulness"],
+              ["<40 ms", "Fraud scoring · p99"],
+            ].map(([n, label]) => (
+              <div key={n}>
+                <b>{n}</b>
+                {label}
+              </div>
             ))}
           </div>
         </div>
-        <Section title="About me">
+        <Chapter index={1} title="Behind the systems">
           <div className="grid md:grid-cols-2 gap-8">
-            <h3>
-              10+ years across healthcare, public service, banking and retail.
-            </h3>
+            <h3>My work starts with the person who needs an answer.</h3>
             <div>
               <p>
-                I started out building patient portals in Python. Today I sit
-                with pharmacists and call-center agents to understand what makes
-                a question hard to answer, then build tools to help them check
-                the answer themselves.
+                I began building patient portals in Python at Apollo Health. A
+                decade of work across healthcare, retail, banking and public
+                service has brought me back to healthcare, this time building AI
+                with pharmacists and call-center teams.
               </p>
               <p>
-                That focus on verification shapes how I evaluate AI. Across my
-                retrieval work, hybrid search, query rewriting and reranking
-                helped raise answer faithfulness from 0.71 to 0.91.
+                I shadow agents, trace how they verify a claim and build those
+                checks into the tools they use. In my retrieval work, combining
+                hybrid search, query rewriting and reranking helped raise answer
+                faithfulness from 0.71 to 0.91.
               </p>
             </div>
           </div>
-        </Section>
-        <Section title="Skills">
-          <div className="grid sm:grid-cols-2 gap-8">
-            {skills.map(([title, list]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {list.split(", ").map((s) => (
-                    <span className="tag" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-        <Section title="Experience">
-          {jobs.map(([company, role, date, text]) => (
-            <article className="job" key={company}>
-              <small>{date}</small>
-              <div>
+        </Chapter>
+        <Projects />
+        <Chapter index={3} title="Career timeline">
+          {jobs.map(([company, role, date, body], i) => (
+            <details key={company} open={i === 0}>
+              <summary>
+                <small>{date}</small>
                 <h3>{company}</h3>
-                <strong>{role}</strong>
-                <p>{text}</p>
-              </div>
-            </article>
+                <span>{role}</span>
+                <Plus />
+              </summary>
+              <p>{body}</p>
+            </details>
           ))}
-        </Section>
-        <Section title="Projects">
-          <div className="grid lg:grid-cols-3 items-start gap-4">
-            {projects.map((item, i) => (
-              <Project key={item[0]} item={item} index={i} />
-            ))}
+        </Chapter>
+        <Chapter index={4} title="Technical toolkit">
+          <div className="grid md:grid-cols-2 gap-5">
+            {skills.map(([name, tools], i) => {
+              const Icon = [BrainCircuit, Layers, CodeXml, Cloud][i];
+              return (
+                <article key={name}>
+                  <Icon />
+                  <h3>{name}</h3>
+                  <div className="tags">
+                    {tools.split(", ").map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </Section>
-        <Section title="Education">
-          <div className="flex gap-5">
-            <GraduationCap size={40} className="shrink-0 text-blue-700" />
+        </Chapter>
+        <Chapter index={5} title="Education">
+          <div className="flex gap-6">
+            <GraduationCap size={38} className="shrink-0" />
             <div>
               <h3>B.Tech, Computer Science &amp; Engineering</h3>
               <p>GITAM University · Hyderabad · 2015</p>
             </div>
           </div>
-        </Section>
+        </Chapter>
       </main>
-      <footer id="contact">
-        <div className="wrap">
-          <h2>Get in touch.</h2>
-          <a href={"mailto:" + email}>{email} ↗</a>
-          <div className="flex gap-6 mt-10">
-            <a href="https://www.linkedin.com/in/pratyusha-rudraraju/">
-              LinkedIn ↗
-            </a>
-            <a href="https://github.com/prudraraju2001">GitHub ↗</a>
-            <a className="ml-auto" href="#home" aria-label="Back to top">
-              <ArrowUp />
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Contact />
     </>
   );
 }
