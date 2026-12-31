@@ -1,10 +1,10 @@
 @import "tailwindcss";
 :root {
-  --accent: #c2ff49;
-  --paper: #050505;
-  --line: #303030;
+  --accent: #1455eb;
+  --paper: #ffffff;
+  --line: #d9e3f4;
   background: var(--paper);
-  color: #fafafa;
+  color: #0d2145;
   font:
     16px/1.6 "Manrope Variable",
     sans-serif;
@@ -19,7 +19,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #050505f5;
+  background: #fffffff5;
   border-bottom: 1px solid var(--line);
 }
 header .wrap {
@@ -44,7 +44,7 @@ small {
 }
 nav {
   gap: clamp(20px, 3vw, 48px);
-  color: #ccc;
+  color: #354c70;
 }
 nav,
 .pill,
@@ -76,12 +76,12 @@ summary {
 }
 .pill {
   padding: 11px 21px;
-  border: 1px solid #777;
+  border: 1px solid #a8bfec;
   border-radius: 6px;
 }
 .solid,
 .pill:hover {
-  color: black;
+  color: white;
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -91,7 +91,7 @@ summary {
   font-weight: 800;
 }
 .solid:hover {
-  background: white;
+  background: #0937ab;
 }
 .hero {
   display: grid;
@@ -141,21 +141,21 @@ h3 {
 p {
   font-size: 17px;
   line-height: 1.75;
-  color: #bdbdbd;
+  color: #405676;
 }
 .intro p {
   max-width: min(475px, 94%);
 }
 figure {
   position: relative;
-  background: radial-gradient(#333 1px, transparent 1px) center/24px 24px;
+  background: radial-gradient(#cedefa 1px, transparent 1px) center/24px 24px;
 }
 figure:before,
 figure:after {
   position: absolute;
   content: "+";
   font: 22px monospace;
-  color: #999;
+  color: #7398ea;
 }
 figure:before {
   top: 0;
@@ -167,11 +167,11 @@ figure:after {
 }
 figure img {
   width: 100%;
-  transform: translate(-3%, -3%) scale(1.08);
+  transform: translateY(0);
   transition: transform 1.2s;
 }
 figure:hover img {
-  transform: translate(-3%, -3%) scale(1.1) rotate(8deg);
+  transform: translateY(-9px);
 }
 .metrics b {
   text-transform: none;
@@ -179,9 +179,9 @@ figure:hover img {
 }
 .metrics,
 footer {
-  background: #101010;
+  background: #f1f6ff;
   border-block: 1px solid var(--line);
-  color: #eee;
+  color: #112b55;
 }
 .metrics .wrap {
   display: grid;
@@ -191,7 +191,7 @@ footer {
   font-size: 14px;
 }
 .metrics .wrap div + div {
-  border-left: 1px solid #ffffff40;
+  border-left: 1px solid #ccdaf2;
 }
 b {
   display: block;
@@ -243,17 +243,17 @@ h4 {
 .showcase button[aria-pressed="true"],
 .showcase button:hover {
   color: var(--accent);
-  background: #191919;
+  background: #eaf2ff;
   padding-left: 15px;
 }
 article {
   padding: clamp(24px, 3vw, 46px);
   border: 1px solid var(--line);
-  background: #141414;
+  background: #f8fbff;
 }
 article:nth-child(2),
 article:nth-child(3) {
-  background: #101010;
+  background: #f1f6ff;
 }
 article > svg {
   margin-bottom: 25px;
@@ -396,9 +396,12 @@ footer button,
     scroll-behavior: auto;
   }
   figure:hover img {
-    transform: translate(-3%, -3%) scale(1.08);
+    transform: translateY(0);
   }
   * {
     transition: none !important;
   }
+}
+h1 span {
+  color: var(--accent);
 }

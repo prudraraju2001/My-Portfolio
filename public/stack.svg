@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <linearGradient id="face" x2=".8" y2="1">
+  <stop stop-color="#fcffff"/><stop offset=".36" stop-color="#9ee0ff"/><stop offset=".75" stop-color="#3577ff"/><stop offset="1" stop-color="#0235ee"/>
+ </linearGradient>
+ <linearGradient id="edge">
+  <stop stop-color="#1132d6"/><stop offset=".02" stop-color="#77cfff"/><stop offset=".08" stop-color="#1b6eff"/><stop offset=".24" stop-color="#092be2"/><stop offset=".46" stop-color="#125cff"/><stop offset=".495" stop-color="#adfaff"/><stop offset=".515" stop-color="#1979ff"/><stop offset=".56" stop-color="#0425bd"/><stop offset=".85" stop-color="#124fff"/><stop offset=".96" stop-color="#0accff"/><stop offset="1" stop-color="#0520a8"/>
+ </linearGradient>
+ <linearGradient id="sheen" x2="1" y2=".35">
+  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".31" stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".32"/><stop offset=".53" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".35"/><stop offset=".81" stop-color="#fff" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="15"/></filter>
+ <path id="tile" d="M67 143 277 30Q300 18 323 30L533 143Q557 156 533 169L323 282Q300 294 277 282L67 169Q43 156 67 143Z"/>
+ <g id="slab">
+  <use href="#tile" y="34" fill="#093cde" opacity=".42" filter="url(#blur)"/>
+  <path fill="url(#edge)" d="M55 156H545V182Q545 190 533 196L323 309Q300 321 277 309L67 196Q55 190 55 182Z"/>
+  <use href="#tile" y="22" fill="none" stroke="#99edff" opacity=".6"/>
+  <use href="#tile" fill="url(#face)" stroke="#499cff" stroke-width="2"/>
+  <use href="#tile" fill="url(#sheen)" stroke="white" stroke-width="2" transform="translate(4.5 2.34) scale(.985)"/>
+ </g>
+ <g id="pins" fill="#fff" stroke="#fff" stroke-width="2">
+  <path d="M-40-40V-98L-58-116V-140M-15-50V-125M12-40V-85L34-107V-144M37-40V-74L70-107V-132" fill="none"/>
+  <circle cx="-58" cy="-140" r="5"/><circle cx="-15" cy="-125" r="4"/><circle cx="34" cy="-144" r="5"/><circle cx="70" cy="-132" r="4"/>
+ </g>
+</defs>
+<use href="#slab" y="240"/>
+<use href="#slab" y="166"/>
+<use href="#slab" y="92"/>
+<use href="#slab" y="18"/>
+<g transform="translate(300 174) scale(1 .54) rotate(45)">
+ <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+ <rect x="-65" y="-65" width="130" height="130" rx="16" fill="#1952f1" stroke="white" stroke-width="3"/>
+ <rect x="-52" y="-52" width="104" height="104" rx="9" fill="none" stroke="#9defff" stroke-width="2"/>
+ <path d="M0-42Q4-4 42 0Q4 4 0 42Q-4 4-42 0Q-4-4 0-42" fill="white"/>
+</g>
+</svg>

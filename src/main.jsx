@@ -203,7 +203,7 @@ function App() {
             </div>
             <figure aria-hidden="true">
               <img
-                src={import.meta.env.BASE_URL + "chrome.webp"}
+                src={import.meta.env.BASE_URL + "stack.svg"}
                 alt=""
                 width="1400"
                 height="1400"
