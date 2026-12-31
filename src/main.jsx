@@ -1,3 +1,4 @@
+import Night from "./Night";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -128,39 +129,42 @@ function App() {
       </a>
       <Header />
       <main>
-        <section id="home" className="wrap">
-          <div>
-            <div className="label">
-              <i /> Gen AI Forward Deployed Engineer
+        <div className="sky">
+          <Night />
+          <section id="home" className="wrap">
+            <div>
+              <div className="label">
+                <i /> Gen AI Forward Deployed Engineer
+              </div>
+              <h1>
+                Pratyusha
+                <br />
+                <em>Rudraraju</em>
+              </h1>
+              <p>
+                I build AI systems for the people who use them, from pharmacy
+                teams answering coverage questions to banks detecting fraud in
+                real time.
+              </p>
+              <div className="flex gap-3 flex-wrap">
+                <a className="pill primary" href="#projects">
+                  View projects <ArrowDown size={18} />
+                </a>
+                <a className="pill" href="#experience">
+                  Experience <ArrowUpRight size={18} />
+                </a>
+              </div>
             </div>
-            <h1>
-              Pratyusha
-              <br />
-              <em>Rudraraju</em>
-            </h1>
-            <p>
-              I build AI systems for the people who use them, from pharmacy
-              teams answering coverage questions to banks detecting fraud in
-              real time.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <a className="pill primary" href="#projects">
-                View projects <ArrowDown size={18} />
-              </a>
-              <a className="pill" href="#experience">
-                Experience <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src={portrait}
-              alt="Pratyusha Rudraraju"
-              width="1254"
-              height="1254"
-            />
-          </figure>
-        </section>
+            <figure>
+              <img
+                src={portrait}
+                alt="Pratyusha Rudraraju"
+                width="1254"
+                height="1254"
+              />
+            </figure>
+          </section>
+        </div>
         <div className="band">
           <div className="wrap flex items-center justify-between flex-wrap">
             <small>Worked at</small>
