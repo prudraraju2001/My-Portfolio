@@ -16,7 +16,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
-import Form from "./Form";
+import portrait from "./portrait.png";
 import { jobs, skills, projects } from "./data";
 const links = [
   "Home",
@@ -152,7 +152,14 @@ function App() {
               </a>
             </div>
           </div>
-          <Form />
+          <figure>
+            <img
+              src={portrait}
+              alt="Pratyusha Rudraraju"
+              width="1254"
+              height="1254"
+            />
+          </figure>
         </section>
         <div className="band">
           <div className="wrap flex items-center justify-between flex-wrap">
