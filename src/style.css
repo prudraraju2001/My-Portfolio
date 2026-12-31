@@ -444,6 +444,7 @@ em {
 }
 .role-window {
   perspective: 600px;
+  overflow: hidden;
   display: grid;
   align-items: center;
   width: min(36ch, calc(100% - 80px));
@@ -462,20 +463,20 @@ em {
 }
 @media (prefers-reduced-motion: no-preference) {
   .leaving {
-    animation: roll-out 0.62s ease-in-out forwards;
+    animation: roll-out 0.85s ease-in-out forwards;
   }
   .arriving {
-    animation: roll-in 0.62s ease-in-out both;
+    animation: roll-in 0.85s ease-in-out both;
   }
   @keyframes roll-out {
     to {
-      transform: rotateX(90deg);
+      transform: translateX(105%) rotateY(55deg);
       opacity: 0;
     }
   }
   @keyframes roll-in {
     from {
-      transform: rotateX(-90deg);
+      transform: translateX(-105%) rotateY(-55deg);
       opacity: 0;
     }
   }
