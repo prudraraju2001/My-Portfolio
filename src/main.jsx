@@ -1,4 +1,4 @@
-import "@fontsource-variable/fraunces/index.css";
+import "@fontsource/barlow-condensed/latin-600.css";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
-import Landscape from "./Landscape";
 import { jobs, skills, projects } from "./data";
 const links = [
   "Home",
@@ -76,7 +75,7 @@ function Header() {
           ))}
         </nav>
         <a href="#contact" className="pill" onClick={() => toggle(false)}>
-          Let's talk <ArrowUpRight size={16} />
+          Contact <ArrowUpRight size={16} />
         </a>
         <button
           className="menu"
@@ -195,14 +194,21 @@ function App() {
               </p>
               <div className="flex flex-wrap items-center gap-7 mt-9">
                 <a href="#projects" className="pill solid">
-                  Explore work <ArrowDown size={17} />
+                  View projects <ArrowDown size={17} />
                 </a>
                 <a className="textlink" href="#about">
                   About me <ArrowUpRight size={17} />
                 </a>
               </div>
             </div>
-            <Landscape />
+            <figure aria-hidden="true">
+              <img
+                src={import.meta.env.BASE_URL + "chrome.webp"}
+                alt=""
+                width="1400"
+                height="1400"
+              />
+            </figure>
           </div>
         </section>
         <div className="metrics">
