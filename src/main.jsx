@@ -1,4 +1,3 @@
-import Sphere from "./Sphere";
 import "@fontsource/barlow-condensed/latin-600.css";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
@@ -29,6 +28,12 @@ const links = [
   "Education",
   "Contact",
 ];
+const portrait = Object.values(
+  import.meta.glob("./portrait.{jpg,jpeg,png,webp}", {
+    eager: true,
+    import: "default",
+  }),
+)[0];
 const email = "pratyusharudrarajur@gmail.com";
 function Header() {
   const [open, toggle] = useState(false);
@@ -202,7 +207,19 @@ function App() {
                 </a>
               </div>
             </div>
-            <Sphere />
+            <figure>
+              {portrait ? (
+                <img
+                  src={portrait}
+                  width="1254"
+                  height="1254"
+                  alt="Pratyusha Rudraraju"
+                  fetchPriority="high"
+                />
+              ) : (
+                <span aria-hidden="true">PR</span>
+              )}
+            </figure>
           </div>
         </section>
         <div className="metrics">
